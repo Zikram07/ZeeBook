@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Zeebook - Modern E-Book Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ <header class="navbar">
+  <div class="navbar-left">
+    <div class="logo" onclick="filterCategory('all')">
+      <span><img src="logo ZeeBook.jpeg" width="100" height="100"></span>
+    </div>
+
+    <input
+      type="text"
+      class="search"
+      placeholder="🔍 Cari judul buku atau penulis..."
+      onkeyup="searchBook(this.value)"
+    />
+  </div>
+
+  <div class="navbar-right">
+    <button class="recommend-btn" onclick="showRecommendation()">
+    <a href="rekomen_buku.html" class="btn-rekomendasi">
+      ⭐Rekomendasi
+    </a>
+    </button>
+
+  <div class="navbar-right">
+    <button class="recommend-btn" onclick="showRecommendation()">
+      <a href="kategori.html">
+      ⭐Kategori       
+      </a>
+    </button>
+
+    <div class="icon cart" onclick="openCart()">
+      <a href="keranjang.html">
+      🛒</a>
+      <span class="badge">5</span>
+    </div>
+
+    <div style="display:flex; gap:18px; font-size:20px; cursor:pointer;">
+      <span onclick="go('akun.html')">👤</span>
+    </div>
+</header>
+
+<section class="hero">
+  <h1>Selamat Datang di Zeebook</h1>
+  <p>Buku Digital Terbaik, Baca Dimana Saja</p>
+</section>
+
+<section class="produk" id="produkList">
+
+  <!-- Buku -->
+<div class="card">
+  <a href="detail_produk.html?id=laskar" class="img-link">
+  <img src="novel 1 Laskar pelangi.jpg" alt="Laskar Pelangi">
+  </a>
+  <h3>Laskar Pelangi</h3>
+  <p class="author">Andrea Hirata</p>
+  <p class="price">Rp 99.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=delisa" class="img-link">
+  <img src="novel 13.jpeg" alt="Hafalan Shalat Delisa">
+  </a>
+  <h3>Hafalan Shalat Delisa</h3>
+  <p class="author">Tere Liye</p>
+  <p class="price">Rp 99.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=laut" class="img-link">
+  <img src="novel 2 laut bercerita.jpg" alt="Laut Bercerita">
+  </a>
+  <h3>Laut Bercerita</h3>
+  <p class="author">Leila S. Chudori</p>
+  <p class="price">Rp 115.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=dilan" class="img-link">
+  <img src="novel 3.jpg" alt="Dilan 1990">
+  </a>
+  <h3>Dilan 1990</h3>
+  <p class="author">Pidi Baiq</p>
+  <p class="price">Rp 99.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=milea" class="img-link">
+  <img src="novel 4 milea.jpg" alt="Milea">
+  </a>
+  <h3>Milea Suara Dari Dilan</h3>
+  <p class="author">Pidi Baiq</p>
+  <p class="price">Rp 115.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+ <div class="card">
+  <a href="detail_produk.html?id=bumi" class="img-link">
+  <img src="novel 7 bumi.jpg" alt="Bumi">
+  </a>
+  <h3>Bumi</h3>
+  <p class="author">Tere Liye</p>
+  <p class="price">Rp 114.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=harry" class="img-link">
+  <img src="novel 5 HP.jpg" alt="Harry Potter">
+  </a>
+  <h3>Harry Potter and the Philosopher's Stone</h3>
+  <p class="author">J.K.Rowling</p>
+  <p class="price">Rp 128.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=pulang" class="img-link">
+  <img src="novel 6 pulang.jpg" alt="Pulang">
+  </a>
+  <h3>Pulang</h3>
+  <p class="author">Tere Liye</p>
+  <p class="price">Rp 109.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=A+" class="img-link">
+  <img src="novel 8 A+.jpg" alt="A+">
+  </a>
+  <h3>A+</h3>
+  <p class="author">Ananda Putri</p>
+  <p class="price">Rp 99.500</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=danur" class="img-link">
+  <img src="novel 9 danur.jpg" alt="Gerbang Dialog Danur">
+  </a>
+  <h3>Gerbang Dialog Danur</h3>
+  <p class="author">Risa Saraswati</p>
+  <p class="price">Rp 66.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+  
+<div class="card">
+  <a href="detail_produk.html?id=hujan" class="img-link">
+  <img src="novel 10 hujan.jpg" alt="Hujan">
+  </a>
+  <h3>Hujan</h3>
+  <p class="author">Tere Liye</p>
+  <p class="price">Rp 109.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=serangkai" class="img-link">
+  <img src="novel 12 serangkai.jpg" alt="Serangkai">
+  </a>
+  <h3>Serangkai</h3>
+  <p class="author">Valerie Patkar</p>
+  <p class="price">Rp 125.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=menara" class="img-link">
+  <img src="novel 14 negeri 5 menara.jpg" alt="">
+  </a>
+  <h3>Negeri 5 Menara</h3>
+  <p class="author">A Fuadi</p>
+  <p class="price">Rp 125.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=pemimpi" class="img-link">
+  <img src="novel 15.jpg" alt="">
+  </a>
+  <h3>Sang Pemimpi</h3>
+  <p class="author">Andrea Hirata</p>
+  <p class="price">Rp 89.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=sbumimanusia" class="img-link">
+  <img src="novel 22 bumi manusia.jpg" alt="">
+  </a>
+  <h3>Bumi Manusia</h3>
+  <p class="author">Pramoedya Ananta Toer</p>
+  <p class="price">Rp 132.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=kamugaksendiri" class="img-link">
+  <img src="novel 23 kamu gak sendiri.jpg" alt="">
+  </a>
+  <h3>Kamu Gak Sendiri</h3>
+  <p class="author">Syahid Muhammad</p>
+  <p class="price">Rp 88.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=madilog" class="img-link">
+  <img src="novel 24 madilog.jpg" alt="">
+  </a>
+  <h3>Madilog</h3>
+  <p class="author">Tan Malaka</p>
+  <p class="price">Rp 120.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=nkcthi" class="img-link">
+  <img src="novel 25 nkcthi.jpg" alt="">
+  </a>
+  <h3>Nanti Kita Cerita Tentang Hari Ini</h3>
+  <p class="author">Marchella Fp</p>
+  <p class="price">Rp 150.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=serangkai" class="img-link">
+  <img src="novel 19 daun jatuh.webp" alt="">
+  </a>
+  <h3>Daun yang Jatuh Tak Pernah Membenci Angin</h3>
+  <p class="author">Tere Liye</p>
+  <p class="price">Rp 99.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=hujanbulanjuni" class="img-link">
+  <img src="novel 20 hujan bukan juni.jpg" alt="">
+  </a>
+  <h3>Hujan Bulan Juni</h3>
+  <p class="author">Sapardi Djoko Darmono</p>
+  <p class="price">Rp 125.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=mimpi" class="img-link">
+  <img src="novel 16 msd.jpg" alt="">
+  </a>
+  <h3>Mimpi Sejuta Dollar</h3>
+  <p class="author">Merry Riana</p>
+  <p class="price">Rp 109.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=9summers10autumns" class="img-link">
+  <img src="novel 17.jpg" alt="">
+  </a>
+  <h3>9 Summers 10 Autumns</h3>
+  <p class="author">Iwan Setyawan</p>
+  <p class="price">Rp 65.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=habibie" class="img-link">
+  <img src="novel 18 habibie.jpg" alt="">
+  </a>
+  <h3>Habibie & Ainun</h3>
+  <p class="author">B.J.Habibie</p>
+  <p class="price">Rp 99.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+<div class="card">
+  <a href="detail_produk.html?id=sunset" class="img-link">
+  <img src="novel 21 sunset.jpg" alt="">
+  </a>
+  <h3>Sunset Bersama Rosie</h3>
+  <p class="author">Tere Liye</p>
+  <p class="price">Rp 105.000</p>
+  <button class="btn">+ Keranjang</button>
+</div>
+
+</section>
+
+<footer>
+  <p>© 2025 Zeebook | Kontak: info@zeebook.com | Telp: 021-12345678</p>
+</footer>
+
+  </div>
+
+  <script>
+    function go(page) {
+      window.location.href = page;
+    }
+
+    function searchProduct(keyword) {
+      keyword = keyword.toLowerCase();
+      var products = document.getElementsByClassName('product');
+      for (var i = 0; i < products.length; i++) {
+        var name = products[i].getAttribute('data-name');
+        products[i].style.display = name.includes(keyword) ? 'block' : 'none';
+      }
+    }
+  </script>
+  <script>
+    // CEK LOGIN
+    var username = localStorage.getItem("username");
+    if (!username) {
+      window.location.href = "login.html";
+    }
+  </script>
+  <script>
+/* =========================
+   FUNGSI TAMBAH KE KERANJANG
+   ========================= */
+function tambahKeKeranjang(nama, harga, cover) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let item = cart.find(p => p.nama === nama);
+
+  if (item) {
+    item.qty += 1;
+  } else {
+    cart.push({
+      nama: nama,
+      harga: harga,
+      qty: 1,
+      cover: cover   // ✅ GAMBAR DISIMPAN
+    });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateBadge();
+}
+
+
+/* =========================
+   AMBIL DATA DARI SEMUA CARD
+   ========================= */
+document.querySelectorAll(".card .btn").forEach(btn => {
+  btn.addEventListener("click", function () {
+    const card = this.closest(".card");
+    const nama = card.querySelector("h3").innerText;
+const hargaText = card.querySelector(".price").innerText;
+const harga = parseInt(hargaText.replace(/[^0-9]/g, ""));
+const cover = card.querySelector("img").src; // ✅ AMBIL GAMBAR OTOMATIS
+
+tambahKeKeranjang(nama, harga, cover);
+
+    alert("Produk berhasil ditambahkan ke keranjang!");
+  });
+});
+
+/* =========================
+   UPDATE BADGE KERANJANG
+   ========================= */
+function updateBadge() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const total = cart.reduce((sum, item) => sum + item.qty, 0);
+  const badge = document.querySelector(".badge");
+  if (badge) badge.innerText = total;
+}
+
+/* =========================
+   LOAD SAAT HALAMAN DIBUKA
+   ========================= */
+updateBadge();
+</script>
+
+<script>
+function searchBook(keyword) {
+  keyword = keyword.toLowerCase();
+  const container = document.getElementById("produkList");
+  const cards = Array.from(container.querySelectorAll(".card"));
+
+  let matchedCards = [];
+  let unmatchedCards = [];
+
+  cards.forEach(card => {
+    const title = card.querySelector("h3").innerText.toLowerCase();
+    const author = card.querySelector(".author").innerText.toLowerCase();
+
+    if (title.includes(keyword) || author.includes(keyword)) {
+      card.style.visibility = "visible";
+      card.style.pointerEvents = "auto";
+      matchedCards.push(card);
+    } else {
+      card.style.visibility = "hidden";
+      card.style.pointerEvents = "none";
+      unmatchedCards.push(card);
+    }
+  });
+
+  // Kosongkan container
+  container.innerHTML = "";
+
+  // Masukkan hasil cocok ke atas
+  matchedCards.forEach(card => container.appendChild(card));
+
+  // Masukkan sisanya (tetap tersembunyi)
+  unmatchedCards.forEach(card => container.appendChild(card));
+}
+</script>
+
+
+</body>
+
+<script>
+  // Tunggu sampai halaman benar-benar siap
+  window.onload = function () {
+    var username = localStorage.getItem("username");
+
+    if (!username) {
+      window.location.href = "login.html";
+    }
+  };
+</script>
+
+</html> 

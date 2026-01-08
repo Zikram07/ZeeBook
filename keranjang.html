@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Keranjang Zeebook</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef3ff;
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.card {
+  width: 420px;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.15);
+}
+
+h2 {
+  text-align: center;
+  color: #4a6cf7;
+}
+
+.cart-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.cart-item img {
+  width: 60px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.cart-info h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.cart-info p {
+  margin: 5px 0;
+  font-weight: bold;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.qty button {
+  width: 25px;
+  height: 25px;
+}
+
+.delete {
+  border: none;
+  background: none;
+  color: red;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.total {
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.payment-logo {
+  margin-top: 10px;
+  height: 35px;
+  display: none;
+}
+
+.checkout {
+  width: 100%;
+  padding: 12px;
+  background: #4a6cf7;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<body>
+
+<!-- HALAMAN SUKSES -->
+<div id="successPage" style="display:none;">
+  <div class="card">
+    <h2>🎉 Pesanan Selesai!</h2>
+    <p style="text-align:center; margin-top:15px;">
+      Terima kasih telah melakukan pemesanan di <b>Zeebook</b>.<br>
+      Pesanan Anda akan segera diproses.
+    </p>
+
+    <button class="checkout" onclick="backToHome()">
+      Kembali ke Home
+    </button>
+  </div>
+</div>
+
+<!-- HALAMAN KERANJANG -->
+<div class="card" id="cartCard">
+
+  <h2>🛒 Keranjang Zeebook</h2>
+
+  <div id="cart"></div>
+
+  <div class="total">Total: <span id="total">Rp 0</span></div>
+
+  <input type="text" placeholder="Nama Lengkap">
+  <input type="email" placeholder="Email">
+  <input type="text" placeholder="Alamat">
+
+  <select id="paymentType" onchange="changePaymentType(this.value)">
+    <option value="">-- Pilih Metode Pembayaran --</option>
+    <option value="bank">Transfer Bank</option>
+    <option value="ewallet">E-Wallet</option>
+  </select>
+
+  <select id="paymentDetail" onchange="showPaymentLogo(this.value)" style="display:none"></select>
+
+  <img id="paymentLogo" class="payment-logo">
+
+  <button class="checkout" onclick="checkout()">Checkout</button>
+
+</div>
+
+
+<script>
+/* ===============================
+   AMBIL KERANJANG DARI HOME
+================================ */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function renderCart() {
+  const cartDiv = document.getElementById("cart");
+  cartDiv.innerHTML = "";
+
+  if (cart.length === 0) {
+    cartDiv.innerHTML = "<p>Keranjang kosong</p>";
+    document.getElementById("total").innerText = "Rp 0";
+    return;
+  }
+
+  cart.forEach((item, index) => {
+    cartDiv.innerHTML += `
+      <div class="cart-item">
+        <img src="${item.cover}">
+        <div class="cart-info">
+          <h4>${item.nama}</h4>
+          <p>Rp ${(item.harga * item.qty).toLocaleString("id-ID")}</p>
+          <div class="qty">
+            <button onclick="changeQty(${index}, -1)">−</button>
+            <span>${item.qty}</span>
+            <button onclick="changeQty(${index}, 1)">+</button>
+            <button class="delete" onclick="removeItem(${index})">🗑️</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  updateTotal();
+}
+
+function changeQty(index, amount) {
+  cart[index].qty += amount;
+  if (cart[index].qty < 1) cart[index].qty = 1;
+  saveCart();
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  saveCart();
+}
+
+function updateTotal() {
+  const total = cart.reduce((sum, i) => sum + i.harga * i.qty, 0);
+  document.getElementById("total").innerText =
+    "Rp " + total.toLocaleString("id-ID");
+}
+
+function saveCart() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+/* ===============================
+   PEMBAYARAN BERTINGKAT
+================================ */
+function changePaymentType(type) {
+  const detail = document.getElementById("paymentDetail");
+
+  if (type === "bank") {
+    detail.innerHTML = `
+      <option value="">-- Pilih Bank --</option>
+      <option value="bca">🏦 BCA</option>
+      <option value="bri">🏦 BRI</option>
+      <option value="bni">🏦 BNI</option>
+      <option value="mandiri">🏦 Mandiri</option>
+    `;
+    detail.style.display = "block";
+  } 
+  else if (type === "ewallet") {
+    detail.innerHTML = `
+      <option value="">-- Pilih E-Wallet --</option>
+      <option value="gopay">💳 GoPay</option>
+      <option value="ovo">💳 OVO</option>
+      <option value="dana">💳 DANA</option>
+      <option value="shoppepay">💳 ShopeePay</option>
+    `;
+    detail.style.display = "block";
+  } 
+  else {
+    detail.style.display = "none";
+  }
+
+  document.getElementById("paymentLogo").style.display = "none";
+}
+
+function showPaymentLogo(value) {
+  const logo = document.getElementById("paymentLogo");
+
+  const logos = {
+    bca: "https://upload.wikimedia.org/wikipedia/commons/5/5c/Bank_Central_Asia.svg",
+    bni: "https://upload.wikimedia.org/wikipedia/id/5/55/BNI_logo.svg",
+    mandiri: "https://upload.wikimedia.org/wikipedia/commons/a/ad/Bank_Mandiri_logo_2016.svg",
+    gopay: "https://upload.wikimedia.org/wikipedia/commons/8/86/Gopay_logo.svg",
+    ovo: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Logo_ovo_purple.svg",
+    dana: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Dana_logo.svg"
+  };
+
+  if (logos[value]) {
+    logo.src = logos[value];
+    logo.style.display = "block";
+  } else {
+    logo.style.display = "none";
+  }
+}
+
+/* ===============================
+   LOAD
+================================ */
+renderCart();
+</script>
+
+<script>
+  // fungsi yang sudah ada
+  renderCart();
+
+  // =========================
+  // FUNGSI CHECKOUT (LANGKAH 2)
+  // =========================
+  </script>
+
+<script>
+function checkout() {
+  const cartData = JSON.parse(localStorage.getItem("cart")) || [];
+
+  if (cartData.length === 0) {
+    alert("Keranjang masih kosong!");
+    return;
+  }
+
+  localStorage.removeItem("cart");
+
+  document.getElementById("cartCard").style.display = "none";
+  document.getElementById("successPage").style.display = "block";
+}
+
+</script>
+
+</script>
+<script>
+function backToHome() {
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Rekomendasi Buku - Zeebook</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f6ff;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #6a75ff, #a77bff);
+  color: white;
+  text-align: center;
+  padding: 50px 20px;
+  border-radius: 0 0 30px 30px;
+}
+
+.header h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.header p {
+  opacity: 0.9;
+}
+
+/* SECTION */
+.section {
+  padding: 35px 40px;
+}
+
+.section h2 {
+  color: #4b3dbb;
+  margin-bottom: 15px;
+}
+
+/* GRID BUKU */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+/* CARD BUKU */
+.book-card {
+  background: white;
+  border-radius: 15px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: 0.2s;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+}
+
+.book-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.book-card h3 {
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.book-card p {
+  font-size: 12px;
+  color: #777;
+}
+
+/* BACK BUTTON */
+.back {
+  display: inline-block;
+  margin: 20px 40px;
+  text-decoration: none;
+  color: #6a75ff;
+  font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>📚 Rekomendasi Buku</h1>
+  <p>Pilihan buku terbaik untuk kamu</p>
+</div>
+
+<a href="index.html" class="back">← Kembali ke Beranda</a>
+
+<!-- TERLARIS -->
+<div class="section">
+  <h2>🔥 Buku Terlaris</h2>
+  <div class="book-grid">
+    <div class="book-card">
+      <img src="novel 3.jpg">
+      <h3>Dilan 1990</h3>
+      <p>Pidi Baiq</p>
+    </div>
+
+    <div class="book-card">
+      <img src="novel 4 milea.jpg">
+      <h3>Milea Suara Dari Dilan</h3>
+      <p>Pidi Baiq</p>
+    </div>
+
+    <div class="book-card">
+      <img src="novel 7 bumi.jpg">
+      <h3>Bumi</h3>
+      <p>Tere Liye</p>
+    </div>
+
+    <div class="book-card">
+      <img src="novel 2 laut bercerita.jpg">
+      <h3>Laut Bercerita</h3>
+      <p>Leila S. Chudori</p>
+    </div>
+
+    <div class="book-card">
+      <img src="novel 1 Laskar pelangi.jpg">
+      <h3>Laskar Pelangi</h3>
+      <p>Andrea Hirata</p>
+    </div>
+
+    <div class="book-card">
+      <img src="novel 10 hujan.jpg">
+      <h3>Hujan</h3>
+      <p>Tere Liye</p>
+    </div>
+  </div>
+</div>
+
+<!-- SERING DILIHAT -->
+<div class="section">
+  <h2>👀 Paling Sering Dilihat</h2>
+  <div class="book-grid">
+    <div class="book-card">
+      <img src="novel 4 milea.jpg">
+      <h3>Milea</h3>
+      <p>Pidi Baiq</p>
+    </div>
+
+    <div class="book-card">
+      <img src="novel 3.jpg">
+      <h3>Dilan 1990</h3>
+      <p>Pidi Baiq</p>
+    </div>
+
+    <div class="book-card">
+      <img src="novel 25 nkcthi.jpg">
+      <h3>Nanti Kita Cerita Tentang Hari Ini</h3>
+      <p>Marchella Fp</p>
+    </div>
+
+    <div class="book-card">
+      <img src="novel 8 A+.jpg">
+      <h3>A+</h3>
+      <p>Ananda Putri</p>
+    </div> 
+
+    <div class="book-card">
+      <img src="novel 5 HP.jpg">
+      <h3>Harry Potter and the Philosopher's Stone</h3>
+      <p>J.K.Rowling</p>
+    </div>
+
+    <div class="book-card">
+      <img src="novel 7 bumi.jpg">
+      <h3>Bumi</h3>
+      <p>Tere Liye</p>
+    </div>
+  </div>
+</div>
+
+<!-- RATING -->
+<div class="section">
+  <h2>⭐ Rating Tertinggi</h2>
+  <div class="book-grid">
+    <div class="book-card">
+      <img src="novel 2 laut bercerita.jpg">
+      <h3>Laut Bercerita</h3>
+      <p>Leila S. Chudori</p>
+    </div>
+    
+    <div class="book-card">
+      <img src="novel 7 bumi.jpg">
+      <h3>Bumi</h3>
+      <p>Tere Liye</p>
+    </div>
+
+    <div class="book-card">
+      <img src="novel 3.jpg">
+      <h3>Dilan 1990</h3>
+      <p>Pidi Baiq</p>
+    </div>
+
+    <div class="book-card">
+      <img src="novel 4 milea.jpg">
+      <h3>Milea Suara Dari Dilan</h3>
+      <p>Pidi Baiq</p>
+    </div>
+
+    <div class="book-card">
+      <img src="novel 1 Laskar pelangi.jpg">
+      <h3>Laskar Pelangi</h3>
+      <p>Andrea Hirata</p>
+    </div>
+
+    <div class="book-card">
+      <img src="novel 10 hujan.jpg">
+      <h3>Hujan</h3>
+      <p>Tere Liye</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

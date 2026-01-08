@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kategori Buku - Zeebook</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f6ff;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #6a75ff, #a77bff);
+  color: white;
+  text-align: center;
+  padding: 50px 20px;
+  border-radius: 0 0 30px 30px;
+}
+
+.header h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+/* BACK */
+.back {
+  display: inline-block;
+  margin: 20px 40px;
+  text-decoration: none;
+  color: #6a75ff;
+  font-weight: 600;
+}
+
+/* JUDUL KATEGORI */
+#judulKategori {
+  text-align: center;
+  margin: 30px 0 10px;
+  color: #4b3dbb;
+  pointer-events: none; /* penting */
+}
+
+/* KATEGORI */
+.kategori-list {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 10;
+}
+
+.kategori-btn {
+  background: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #6a75ff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: 0.2s;
+}
+
+.kategori-btn:hover,
+.kategori-btn.active {
+  background: #6a75ff;
+  color: white;
+}
+
+/* SECTION */
+.section {
+  padding: 20px 40px;
+}
+
+/* GRID BUKU */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.book-card {
+  background: white;
+  border-radius: 15px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: 0.2s;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+}
+
+.book-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.book-card h3 {
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.book-card p {
+  font-size: 12px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>📂 Kategori Buku</h1>
+  <p>Pilih kategori favoritmu</p>
+</div>
+
+<a href="index.html" class="back">← Kembali ke Beranda</a>
+
+<!-- JUDUL -->
+<h2 id="judulKategori">Silahkan Pilih Kategori</h2>
+
+<!-- KATEGORI -->
+<div class="kategori-list">
+  <button class="kategori-btn" onclick="showKategori('romance', this)">💖 Romance</button>
+  <button class="kategori-btn" onclick="showKategori('fiksi', this)">🧙 Fiksi</button>
+  <button class="kategori-btn" onclick="showKategori('inspiratif', this)">💡 Inspiratif</button>
+  <button class="kategori-btn" onclick="showKategori('nonfiksi', this)">📖 Non Fiksi</button>
+</div>
+
+<!-- HASIL -->
+<div class="section">
+  <div class="book-grid" id="hasilBuku"></div>
+</div>
+
+<script>
+const dataBuku = {
+  romance: [
+    {judul: "Dilan 1990", penulis: "Pidi Baiq", img: "novel 3.jpg"},
+    {judul: "Milea Suara Dari Dilan", penulis: "Pidi Baiq", img: "novel 4 milea.jpg"},
+    {judul: "Daun yang Jatuh Tak Pernah Membenci Angin", penulis: "Tere Liye", img: "novel 19 daun jatuh.webp"},
+    {judul: "Hujan Bulan Juni", penulis: "Sapardi Djoko Darmono", img: "novel 20 hujan bukan juni.jpg"},
+    {judul: "Serangkai", penulis: "Valerie Patkar", img: "novel 12 serangkai.jpg"},
+    {judul: "Sunset Bersama Rosie", penulis: "Tere Liye", img: "novel 21 sunset.jpg"}
+  ],
+  fiksi: [
+    {judul: "Bumi", penulis: "Tere Liye", img: "novel 7 bumi.jpg"},
+    {judul: "Bumi Manusia", penulis: "Pramoedya Ananta Toer", img: "novel 22 bumi manusia.jpg"},
+    {judul: "Hujan", penulis: "Tere Liye", img: "novel 10 hujan.jpg"},
+    {judul: "A+", penulis: "Ananda Putri", img: "novel 8 A+.jpg"},
+    {judul: "Pulang", penulis: "Tere Liye", img: "novel 6 pulang.jpg"},
+    {judul: "Harry Potter", penulis: "J.K Rowling", img: "novel 5 HP.jpg"}
+  ],
+  inspiratif: [
+    {judul: "Laskar Pelangi", penulis: "Andrea Hirata", img: "novel 1 Laskar pelangi.jpg"},
+    {judul: "Negeri 5 Menara", penulis: "A Fuadi", img: "novel 14 negeri 5 menara.jpg"},
+    {judul: "Sang Pemimpi", penulis: "Andrea Hirata", img: "novel 15.jpg"},
+    {judul: "Mimpi Sejuta Dollar", penulis: "Merry Riana", img: "novel 16 msd.jpg"},
+    {judul: "9 Summers 10 Autumns", penulis: "Iwan Setyawan", img: "novel 17.jpg"},
+    {judul: "Habibie & Ainun", penulis: "B.J.Habibie", img: "novel 18 habibie.jpg"}
+  ],
+  nonfiksi: [
+    {judul: "Laut Bercerita", penulis: "Leila S. Chudori", img: "novel 2 laut bercerita.jpg"},
+    {judul: "Hafalan Shalat Delisa", penulis: "Tere Liye", img: "novel 13.jpeg"},
+    {judul: "Kamu Gak Sendiri", penulis: "Syahid Muhammad", img: "novel 23 kamu gak sendiri.jpg"},
+    {judul: "Madilog", penulis: "Tan Malaka", img: "novel 24 madilog.jpg"},
+    {judul: "Gerbang Dialog Danur", penulis: "Risa Saraswati", img: "novel 9 danur.jpg"},
+    {judul: "Nanti Kita Cerita Tentang Hari Ini", penulis: "Marchella Fp", img: "novel 25 nkcthi.jpg"}
+  ]
+};
+
+function capitalize(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function showKategori(kategori, btn) {
+  const container = document.getElementById("hasilBuku");
+  const judul = document.getElementById("judulKategori");
+  const buttons = document.querySelectorAll(".kategori-btn");
+
+  // reset tombol aktif
+  buttons.forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+
+  // ubah judul
+  judul.innerText = "Kategori: " + capitalize(kategori);
+
+  // tampilkan buku
+  container.innerHTML = "";
+  dataBuku[kategori].forEach(buku => {
+    container.innerHTML += `
+      <div class="book-card">
+        <img src="${buku.img}">
+        <h3>${buku.judul}</h3>
+        <p>${buku.penulis}</p>
+      </div>
+    `;
+  });
+}
+</script>
+
+</body>
+</html>

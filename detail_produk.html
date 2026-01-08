@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Detail Produk</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    margin: 0;
+    padding: 30px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.1);
+    display: flex;
+    gap: 30px;
+  }
+
+  img {
+    width: 260px;
+    border-radius: 12px;
+  }
+
+  h1 {
+    margin-top: 0;
+  }
+
+  .harga {
+    color: #2563eb;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+  }
+
+  .btn-back {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 18px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+
+  .btn-back:hover {
+    background: #1e40af;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <img id="gambarProduk">
+
+  <div>
+    <h1 id="judulProduk"></h1>
+    <p class="harga" id="hargaProduk"></p>
+
+    <h3>Deskripsi</h3>
+    <p id="deskripsiProduk"></p>
+
+    <h3>Detail Buku</h3>
+    <p>
+  Bahasa : <span id="bahasaProduk"></span>
+  <span style="margin-left: 200px;">
+    Tahun Terbit : <span id="tanggal_rilis_produk"></span>
+  </span>
+</p>
+    <p>Penulis : <span id="penulisProduk"></span>
+    <span style="margin-left: 175px;">
+    Halaman : <span id="jumlah_halaman_produk"></span>
+  </span>
+    <p>Penerbit : <span id="penerbitProduk"></span>
+     <span style="margin-left: 40px;">
+    Format : <span id="formatproduk"></span>
+  </span><br>
+
+    <a href="index.html" class="btn-back">← Kembali</a>
+  </div>
+</div>
+
+<script>
+  /* ===== DATA PRODUK ===== */
+  const dataProduk = {
+    laskar: {
+      judul : "Laskar Pelangi",
+      harga : "Rp 99.000",
+      gambar : "novel 1 Laskar pelangi.jpg",
+      deskripsi : "Laskar Pelangi mengisahkan perjuangan sekelompok anak dari keluarga sederhana di Belitung yang berjuang mendapatkan pendidikan dengan penuh semangat dan persahabatan.",
+      bahasa : "Indonesia",
+      penulis : "Andrea Hirata",
+      penerbit : "Kepustakaan Populer Gramedia",
+      tanggal : "2005",
+      halaman : "529 halaman",
+      format : "PDF"
+    },
+
+
+    delisa: {
+      judul: "Hafalan Shalat Delisa",
+      penulis: "Tere Liye",
+      harga: "Rp 99.000",
+      gambar: "novel 13.jpeg",
+      deskripsi: "Kisah Delisa, gadis kecil yang diuji oleh bencana tsunami Aceh. Cerita ini penuh ketulusan, kesabaran, dan keikhlasan yang menyentuh hati.",
+      bahasa: "Indonesia",
+      penulis: "Tere Liye",
+      penerbit: "Kepustakaan Populer Gramedia",
+      tanggal: "2005",
+      halaman: "248 halaman",
+      format: "PDF"
+    },
+
+    dilan: {
+      judul: "Dilan 1990",
+      penulis: "Pidi Baiq",
+      harga: "Rp 99.000",
+      gambar: "novel 3.jpg",
+      deskripsi: "Dilan 1990 adalah novel romantis remaja yang menceritakan kisah cinta Dilan dan Milea dengan gaya bahasa unik, ringan, dan penuh nostalgia."
+    }
+  };
+
+  /* ===== AMBIL ID DARI URL ===== */
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+
+  /* ===== CEK DATA ===== */
+  if (dataProduk[id]) {
+    document.getElementById("judulProduk").innerText = dataProduk[id].judul;
+    document.getElementById("penulisProduk").innerText = dataProduk[id].penulis;
+    document.getElementById("hargaProduk").innerText = dataProduk[id].harga;
+    document.getElementById("deskripsiProduk").innerText = dataProduk[id].deskripsi;
+    document.getElementById("bahasaProduk").innerText = dataProduk[id].bahasa;
+    document.getElementById("penerbitProduk").innerText = dataProduk[id].penerbit;
+    document.getElementById("tanggal_rilis_produk").innerText = dataProduk[id].tanggal;
+    document.getElementById("jumlah_halaman_produk").innerText = dataProduk[id].halaman;
+    document.getElementById("formatproduk").innerText = dataProduk[id].format;
+    document.getElementById("gambarProduk").src = dataProduk[id].gambar;
+  } else {
+    document.body.innerHTML = "<h2>Produk tidak ditemukan</h2>";
+  }
+</script>
+
+</body>
+</html>
